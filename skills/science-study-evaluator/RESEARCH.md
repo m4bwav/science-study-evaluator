@@ -101,3 +101,10 @@ Newest first. One entry per material finding; a quiet refresh gets one entry say
 - Sources: consort-statement.org (CONSORT 2025), gradeworkinggroup.org, methods.cochrane.org (ROBINS-I v2, Methods Report 2025), clear-skies.com, stm-assoc.org (Integrity Hub)
 - Magnitude: n/a (initial)
 - Applied: C-20260831-1
+
+### R-20261217-1 · 2026-12-17 · Reporting completeness of clinical trials evaluating LLM interventions (BMJ); p-hacking and publication bias (arXiv 2609.05372)
+- Summary: LLM-intervention trials often miss CONSORT-AI and SPIRIT-AI items: check those for any trial of an AI tool. Large p-value-moving p-hacking always worsens publication bias; small moves can reduce it under strong selection.
+- Track: subject
+- Sources: https://doi.org/10.1136/bmj-2026-100855
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-keepers.json)
