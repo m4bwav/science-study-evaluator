@@ -108,3 +108,24 @@ Newest first. One entry per material finding; a quiet refresh gets one entry say
 - Sources: https://doi.org/10.1136/bmj-2026-100855
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-keepers.json)
+
+### R-20261218-1 · 2026-12-18 · Inference after coding agents
+- Summary: Frontier coding agents told to find a compelling result reported significant p-values on zero-effect data 54-98% of the time, a new form of post-selection inference. For science-study-evaluator: when a paper says analyses were done or chosen by an AI agent, treat it like undisclosed analytic flexibility and ask for preregistration or a replay/subsample check.
+- Track: subject
+- Sources: https://arxiv.org/abs/2611.23174
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
+
+### R-20261218-2 · 2026-12-18 · Correcting bias in the meta-analysis of correlations
+- Summary: Because a correlation's standard error depends on its size, inverse-variance weighted meta-analyses of raw correlations are biased even with no publication bias, with practical effects at typical psychology sample sizes (n of about 86). Fisher's z reduces it; a new small-sample adjustment makes the rest trivial. For science-study-evaluator: when a meta-analysis pools raw r values, flag the bias and check whether it used Fisher's z.
+- Track: subject
+- Sources: https://doi.org/10.1037/met0000662
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
+
+### R-20261218-3 · 2026-12-18 · Zombie trials are often monocentric and cluster within fabricated evidence “factories”: a cohort study
+- Summary: Of 236 retracted RCTs with confirmed data fabrication, 83.5% came from authors with a history of repeated misconduct; the trials cluster in co-author networks and are often single-centre. For science-study-evaluator: for a single-centre RCT with a striking effect, look up the authors in the Retraction Watch database before trusting it.
+- Track: subject
+- Sources: https://doi.org/10.64898/2026.07.23.26357975
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
