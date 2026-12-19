@@ -42,6 +42,12 @@ Best sources (primary first): EQUATOR Network (reporting guidelines index), cons
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so.
 
+### R-20261218-1 · 2026-12-18 · NLM holds Scientific Reports out of MEDLINE/PMC (m 0.3)
+- Summary: NLM stopped MEDLINE indexing and PMC archiving of new Scientific Reports content (last indexed papers 2026-09-15) while it re-evaluates the journal; reevaluations typically take 7-10 months; the publisher expects back-indexing. Affects the venue check and paper_meta's "No PMID" reading. Other tracks: CONSORT Harms/Outcomes/NI 2025 extensions still unpublished; GRADE Book replacement of the Handbook still not formally announced; LLM RoB 2 studies in 2026 (PLOS ONE o3 AC2 0.30; JMIR ChatGPT ~75% domain accuracy) keep agreement modest, so the checklist's human RoB judgment stands (testing: nothing new; tooling: nothing new).
+- Sources: https://retractionwatch.com/2026/10/30/scientific-reports-pubmed-on-hold-national-library-medicine-evaluation/, https://ideas.repec.org/a/plo/pone00/0353155.html, https://www.jmir.org/2026/1/e84915
+- Magnitude: 0.3
+- Applied: C-20261218-1
+
 ### R-20261121-2 · 2026-11-21 · Outside-book sources confirmed before adoption
 - Summary: TRIPOD+AI (Collins et al., BMJ 2024;385:e078378) is the 27-item reporting guideline for prediction models using regression or ML and supersedes TRIPOD 2015. Bassler et al. (JAMA 2010;303(12):1180-7) found trials stopped early for benefit report larger effects than non-truncated trials, independent of stopping rules, most in small trials. GRIM (Brown and Heathers, Soc Psychol Personal Sci 2017) checks that a mean of integer data is possible for its n. E-value not checked: dropped as outside this change.
 - Sources: pubmed.ncbi.nlm.nih.gov/38626948; jamanetwork.com/journals/jama/article-abstract/185591; journals.sagepub.com/doi/abs/10.1177/1948550616673876 (checked 2026-11-21)

@@ -13,9 +13,9 @@
   "source": null,
   "topic": "critical appraisal of scientific studies and science journalism: reporting guidelines (CONSORT, PRISMA, STROBE, COREQ/SRQR), risk-of-bias and certainty tools (RoB 2, ROBINS-I, GRADE), metascience and replication, research-integrity and paper-mill/AI-fabrication detection, predatory-journal patterns, retraction tracking",
   "tier": "moderate",
-  "interval_days": 30.0,
-  "last_checked": "2026-09-30",
-  "next_due": "2026-10-30",
+  "interval_days": 20.0,
+  "last_checked": "2026-12-18",
+  "next_due": "2027-01-08",
   "verify_at_use": false,
   "volatile_claims": [],
   "contradiction": null,
@@ -44,12 +44,18 @@
       "m": null,
       "interval_after": 30.0,
       "note": "published as m4bwav/science-study-evaluator 0.1.0 (portable SKILL.md, references, paper_meta.py rewrite, tests, evals); not a research check, next_due unchanged"
+    },
+    {
+      "date": "2026-12-18",
+      "m": 0.3,
+      "interval_after": 20.0,
+      "note": "NLM Scientific Reports MEDLINE hold added to venue check; CONSORT ext/GRADE Book unchanged; cost: searches 5 · fetches 1 · tool calls 9"
     }
   ],
   "counts": {
     "learnings": 7,
-    "changes": 2,
-    "research": 5,
+    "changes": 3,
+    "research": 6,
     "tests": 2
   },
   "consolidate_every": 25,
