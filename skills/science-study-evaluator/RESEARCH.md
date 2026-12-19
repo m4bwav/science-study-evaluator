@@ -135,3 +135,17 @@ Newest first. One entry per material finding; a quiet refresh gets one entry say
 - Sources: https://doi.org/10.64898/2026.07.23.26357975
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
+
+### R-20261219-1 · 2026-12-19 · PaperMole: LLM-assisted data extraction and quality appraisal for systematic reviews
+- Summary: Open tool: PDFs in, one spreadsheet row per study with user-defined extraction fields and scores against PRISMA, CLAIM and QUADAS-2. For the evaluator: a reference design for batch appraisal against reporting checklists.
+- Track: subject
+- Sources: https://doi.org/10.5281/zenodo.21808119
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
+
+### R-20261219-2 · 2026-12-19 · Non-convergence in medical meta analysis: evidence suggestive of a replication crisis
+- Summary: Argues, with examples, that cumulative meta-analyses often fail to converge on a stable effect as studies are added. For the evaluator: a pooled estimate is not settled truth; check whether cumulative estimates have stabilised.
+- Track: subject
+- Sources: https://doi.org/10.1007/s11229-026-05852-y
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
