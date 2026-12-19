@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md), the references, the script and the compani
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261218-1 · 2026-12-18 · Venue: indexing holds (Scientific Reports MEDLINE pause)
+- because: R-20261218-1
+- files: references/methodology.md §2 Venue; RESEARCH.md
+- A recent Scientific Reports paper with no PMID is expected during the NLM re-evaluation; note the hold and grade the paper. Ported from the stray Documents/ScienceEval copy, which the 2026-12-18 sweep edited by mistake.
+
 ### C-20261121-1 · 2026-11-21 · 0.6.0: figure checks, PPV, prediction models, colliders, fraud screens, NNT/PPV/GRIM helpers
 - because: R-20261121-1 (Few 2006; Knaflic 2015; Cairo 2019; Silver 2012; Pearl and Mackenzie 2018; Bergstrom and West 2020; Wilson 2023) and R-20261121-2 (outside-book items confirmed: TRIPOD+AI, Bassler 2010, GRIM); book rules, unverified on our own appraisals
 - files: references/methodology.md §1, §3, §4, §5, §7 (new Figures block), §Changelog (version 2026-11-21.1); references/explaining.md; SKILL.md Step 2; scripts/paper_meta.py (`nnt`, `ppv`, `grim` subcommands); tests/test_paper_meta.py; RESEARCH.md

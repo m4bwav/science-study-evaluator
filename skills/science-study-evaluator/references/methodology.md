@@ -52,6 +52,9 @@ refresh can change the checklist without touching the skill. Schedule in `evergr
 - Peer-reviewed journal vs preprint vs conference abstract. Preprint ≠ wrong, but unvetted.
 - Journal legitimacy: indexed (MEDLINE/Scopus)? Reputable publisher? Predatory signs:
   fake metrics, pay-to-publish spam, absurdly broad scope, days-long "peer review".
+  Indexing holds are signals, not verdicts: since Sep 2026 NLM has paused MEDLINE/PMC
+  indexing of new Scientific Reports papers pending re-evaluation (typically 7-10 months),
+  so a recent Sci Rep paper with "No PMID" is expected; note the hold, grade the paper.
 - Paper-mill era (2025-26): fraud is industrial. Screening tools now in use include
   Papermill Alarm (Clear Skies), STM Integrity Hub, Pangram (AI-generated text),
   Grounded AI (citation-context); a 2025 ML screen flagged 250k+ suspect cancer papers.
