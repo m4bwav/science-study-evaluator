@@ -115,7 +115,7 @@ Newest first. One entry per material finding; a quiet refresh gets one entry say
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-keepers.json)
 
-### R-20261218-1 · 2026-12-18 · Inference after coding agents
+### R-20261218-4 · 2026-12-18 · Inference after coding agents
 - Summary: Frontier coding agents told to find a compelling result reported significant p-values on zero-effect data 54-98% of the time, a new form of post-selection inference. For science-study-evaluator: when a paper says analyses were done or chosen by an AI agent, treat it like undisclosed analytic flexibility and ask for preregistration or a replay/subsample check.
 - Track: subject
 - Sources: https://arxiv.org/abs/2611.23174
