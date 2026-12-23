@@ -4,7 +4,7 @@ Procedural lessons for [SKILL.md](SKILL.md). Research findings live in [RESEARCH
 
 Write an entry the moment a real signal happens: a user correction, the same error twice, a discovered workaround, an environment fact, a stated preference. Check existing entries first (add / update / retire / none). Trigger and Hypothesis are required. Promote after three confirmations; retire when harmful > helpful. Appraisal-technique gaps are methodology edits, not learnings (SKILL.md, While working).
 
-Entries before 2026-10-11 come from the skill's private use and keep their original numbers; the missing numbers (L-003, L-005, L-006, L-010) were lessons about one machine and one app's tooling that do not apply to other installs.
+Entries before 2026-10-11 come from the skill's private use and keep their original numbers; the missing numbers (3, 5, 6 and 10) were lessons about one machine and one app's tooling that do not apply to other installs.
 
 ## Active
 

@@ -1,5 +1,7 @@
 # Research: science-study-evaluator
 
+Related: [TESTS.md](TESTS.md).
+
 Findings that back [SKILL.md](SKILL.md) and the checklist it loads, [references/methodology.md](references/methodology.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); schedule and state in `evergreen.json`. Protocol: MAINTENANCE.md.
 
 Topic: critical appraisal of scientific studies and science journalism: reporting guidelines (CONSORT, PRISMA, STROBE, COREQ/SRQR), risk-of-bias and certainty tools (RoB 2, ROBINS-I, GRADE), metascience and replication, research-integrity and paper-mill/AI-fabrication detection, predatory-journal patterns, retraction tracking. Tier `moderate`. Last refresh 2026-09-30; next due 2026-10-30. Entries before 2026-10-11 were written while the skill was private and are kept as its research history.
@@ -26,7 +28,9 @@ Design note: the checklist itself is `references/methodology.md`, kept separate 
 
 ## Search plan
 
-Queries (scope each to the period since the last refresh; add the year):
+Four tracks; scope each query to the period since the last refresh and add the year.
+
+Subject (reporting guidelines, bias tools, how papers go wrong):
 
 - `CONSORT statement update <year>` and `CONSORT extension published <year>`
 - `PRISMA OR STROBE OR SPIRIT reporting guideline revision <year>`
@@ -34,7 +38,20 @@ Queries (scope each to the period since the last refresh; add the year):
 - `Cochrane RoB 2 OR ROBINS-I update <year>` and `GRADE Book GRADErater <year>`
 - `paper mill detection <year>` and `AI-generated papers screening publishers <year>`
 - `predatory journal new patterns <year>` and `publisher retraction scandal <year>`
-- `metascience replication findings <year>`
+
+Tooling (what already appraises papers):
+
+- `path:SKILL.md critical appraisal` on GitHub code search; `https://registry.modelcontextprotocol.io/v0/servers?search=retraction` (and `search=pubmed`)
+- The docs of the Crossref and Unpaywall interfaces the script calls
+
+Practice (how people check a paper with a model):
+
+- `LLM risk of bias RoB 2 <year>`; `AI assisted peer review what reviewers check <year>`
+
+Testing (is a verdict right):
+
+- `metascience replication findings <year>`: studies with a known outcome, to check verdicts against
+- `LLM critical appraisal agreement with experts kappa <year>`
 
 Best sources (primary first): EQUATOR Network (reporting guidelines index), consort-statement.org, prisma-statement.org, Cochrane Methods (RoB 2, ROBINS-I), gradeworkinggroup.org, Retraction Watch and its database, Crossref API (`api.crossref.org/works/<DOI>`, includes `update-to` for retractions/corrections), Unpaywall API (open-access location), COPE (publication ethics), STM Integrity Hub announcements, PubPeer. Sources that proved noisy: general news coverage of "AI is destroying science"; SEO listicles about predatory journals; "PRISMA 2026" pages on casrai.org, journalmetrics.org and editverse (no DOI, no journal). Productive: Retraction Watch monthly archives and weekend reads, EQUATOR "under development" pages, Crossref docs, and the query `LLM risk of bias RoB 2 <year>`.
 
@@ -60,13 +77,13 @@ Newest first. One entry per material finding; a quiet refresh gets one entry say
 - Magnitude: 0.4 (checklist items added; not a scheduled check)
 - Applied: C-20261121-1
 
- · 2026-11-19 · Book: Bad Science (Goldacre, 2008), trial tricks, bad stats, media
+### R-20261119-1 · 2026-11-19 · Book: Bad Science (Goldacre, 2008), trial tricks, bad stats, media
 - Summary: Read for gaps. Adds: surrogate outcome and lab-to-life leaps; expectancy in uncontrolled pilots; completers-only analysis and ideal patients; clustering; a number mined from many comparisons when the source's summary says no change; natural frequencies; harms reported less prominently than benefits; publication bias, duplicate publication and the quality-effect gradient; commissioned formula and survey stories; regression to the mean for "it worked for me". Cautions: written before routine trial registration; funnel plots are weak below about ten studies; the quality gradient comes from one homeopathy analysis. Book rules, unverified on our own appraisals.
 - Sources: Ben Goldacre, Bad Science, Fourth Estate, 2008, ch. 4-8, 11-14
 - Magnitude: 0.2 (checklist items added; not a scheduled check)
 - Applied: C-20261119-1
 
- · 2026-11-18 · Books: Philosophy of Pseudoscience (2013) and Dr. Golem (2005), testability, doubt tactics, replication fidelity
+### R-20261118-1 · 2026-11-18 · Books: Philosophy of Pseudoscience (2013) and Dr. Golem (2005), testability, doubt tactics, replication fidelity
 - Summary: Read for gaps. Adds: a therapy claim with no named measurable outcome, or one said to vanish under trial, is untestable as stated (Jerkert's chapter); the shared tactics of denial and paid doubt (outside-field experts, sponsor-funded counter-studies, both-sides and total-proof framing; Prothero's chapter); a disputed replication can differ in population, prior treatment, dose, route or duration (the vitamin C trials), and testimony cannot judge a population-level link (Dr. Golem conclusion). Not adopted: a pseudoscience label from demarcation criteria (the book's own authors find no single criterion). Book rules, unverified on our own appraisals.
 - Sources: Pigliucci and Boudry (eds.), Philosophy of Pseudoscience, 2013, ch. 16 and 18; Collins and Pinch, Dr. Golem: How to Think About Medicine, 2005, ch. 4 and Conclusion
 - Magnitude: 0.2 (checklist items added; not a scheduled check)
@@ -88,25 +105,25 @@ Newest first. One entry per material finding; a quiet refresh gets one entry say
 - Summary: Appraising SWITCH (Harrold et al., BJN 2026) showed methodology.md had no equivalence/non-inferiority check. The paper defined equivalence as a non-significant P value with no margin; against the implied 1.5 kg margin from its own power calculation, the primary 90% CI (−0.2 to 2.4 kg) and the MI analysis (−0.1 to 1.7) both fail. Also no item on comparator choice in sponsored trials (habitual users randomised to continue vs quit), headline timepoints added by amendment, or "no harm" claims read off a small subsample. Found in use, not on the web.
 - Sources: https://doi.org/10.1017/S0007114526108150; Piaggio et al., JAMA 2012 (CONSORT NI/equivalence extension)
 - Magnitude: 0.4 (checklist items added; not counted as the scheduled check)
-- Applied: C-20260930-1
+- Applied: in the version kept privately before 0.1.0
 
 ### R-20260930-1 · 2026-09-30 · Scheduled refresh (m 0.25)
 - Summary: (a) Retraction Watch data sits in the Crossref REST API since Jan 2025 (`update-type:retraction`, `update-to`, source field) and as a daily CC BY CSV on GitLab; Crossref calls retractions comprehensive, corrections and expressions of concern not. (b) CONSORT/SPIRIT NI-equivalence extensions registered on EQUATOR as under development (May 2025); only CONSORT-C/SPIRIT-C are 2025-aligned so far; Outcomes, Harms and NI/equivalence remain 2010-era. (c) NIH ~$174M five-year replication initiative (Sep 2026) plus PubMed "Linked Discoveries", an AI-assisted view of related papers and retractions, not yet live. (d) RoB2-Evaluator preprint (LLM on RoB 2, 10 RCTs, κ 0.93, domain 2 unstable): tooling note only. (e) Science of the Total Environment: 165 retractions in 2026, delisted from Web of Science Nov 2025; Retraction Watch DB past 67k; Hijacked Journal Checker 450+ entries. (f) "PRISMA 2026" pages on casrai.org / journalmetrics.org are uncited SEO; PRISMA 2020 stands. No COREQ/SRQR update; GRADE Handbook retirement still unannounced.
 - Sources: https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/, https://gitlab.com/crossref/retraction-watch-data, https://www.equator-network.org/library/reporting-guidelines-under-development/, https://www.insidehighered.com/news/government/science-research-policy/2026/09/28/nih-launches-174m-replicability-reproducibility, https://commonfund.nih.gov/replication-initiative, https://www.medrxiv.org/content/10.64898/2026.09.22.26363693v1.full, https://retractionwatch.com/2026/09/22/elsevier-journal-retracts-100-papers-for-authorship-issues-editor-conflicts-of-interest/
 - Magnitude: 0.25
-- Applied: C-20260930-2
+- Applied: in the version kept privately before 0.1.0
 
 ### R-20260902-1 · 2026-09-02 · Checklist gaps exposed by first qualitative-study appraisal
 - Summary: Appraising Farhat 2026 (Applied Cognitive Psychology, 45 semi-structured interviews) showed `methodology.md` had no qualitative branch (no COREQ/SRQR items: single-coder risk, reflexivity, saturation, selection on the exposure, self-reported perception vs measured outcome), no check for sample recycling across an author's recent papers (a Dec 2025 teaching case by the same author used 40 interviews from the same demographic), and no check on whether a paper's load-bearing citations have been retracted or corrected (two of this paper's key sources had been). These are checklist additions found in use, not web findings.
 - Sources: https://api.crossref.org/works/10.1002/acp.70205, https://api.crossref.org/works/10.1177/20438869251397953, https://www.nature.com/articles/s41599-025-04787-y (retracted meta-analysis), https://doi.org/10.3390/soc15090252 (correction notice)
 - Magnitude: 0.4 (checklist items added; not counted as a scheduled check)
-- Applied: C-20260902-2
+- Applied: in the version kept privately before 0.1.0
 
 ### R-20260831-1 · 2026-08-31 · Initial baseline (migrated from state.json)
 - Summary: Methodology v2026-08-31.1 written from web research on the current state of appraisal standards: CONSORT 2025 statement (BMJ/Lancet/Nature Medicine, April 2025); GRADE Book transition and GRADErater; ROBINS-I v2 (2025); Cochrane Methods Report 2025; the 2025-26 paper-mill detection landscape (Clear Skies Papermill Alarm, STM Integrity Hub, Pangram, Grounded AI). First check interval set to 30 days.
 - Sources: consort-statement.org (CONSORT 2025), gradeworkinggroup.org, methods.cochrane.org (ROBINS-I v2, Methods Report 2025), clear-skies.com, stm-assoc.org (Integrity Hub)
 - Magnitude: n/a (initial)
-- Applied: C-20260831-1
+- Applied: in the version kept privately before 0.1.0
 
 ### R-20261217-1 · 2026-12-17 · Reporting completeness of clinical trials evaluating LLM interventions (BMJ); p-hacking and publication bias (arXiv 2609.05372)
 - Summary: LLM-intervention trials often miss CONSORT-AI and SPIRIT-AI items: check those for any trial of an AI tool. Large p-value-moving p-hacking always worsens publication bias; small moves can reduce it under strong selection.
