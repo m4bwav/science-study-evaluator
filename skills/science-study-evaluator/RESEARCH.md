@@ -59,6 +59,10 @@ Best sources (primary first): EQUATOR Network (reporting guidelines index), cons
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so.
 
+### R-20261225-1 · 2026-12-25 · A gain over a baseline the authors ran themselves (m 0.3)
+- Summary: eight published model cards list 46 gains over a base model whose makers also published a score on the same test. All 46 beat the base as run by the authors; 6 beat the base as its makers scored it. One base listed at 0.00 scored 0.52 on 50 items when rerun in its default mode. Settings differ between the two sources, so a gap calls for a question, not a verdict.
+- Sources: https://huggingface.co/collections/inclusionAI/uni-merge and the Qwen3.5 model cards; own rerun of 50 GSM8K items.
+
 ### R-20261218-1 · 2026-12-18 · NLM holds Scientific Reports out of MEDLINE/PMC (m 0.3)
 - Summary: NLM stopped MEDLINE indexing and PMC archiving of new Scientific Reports content (last indexed papers 2026-09-15) while it re-evaluates the journal; reevaluations typically take 7-10 months; the publisher expects back-indexing. Affects the venue check and paper_meta's "No PMID" reading. Other tracks: CONSORT Harms/Outcomes/NI 2025 extensions still unpublished; GRADE Book replacement of the Handbook still not formally announced; LLM RoB 2 studies in 2026 (PLOS ONE o3 AC2 0.30; JMIR ChatGPT ~75% domain accuracy) keep agreement modest, so the checklist's human RoB judgment stands (testing: nothing new; tooling: nothing new).
 - Sources: https://retractionwatch.com/2026/10/30/scientific-reports-pubmed-on-hold-national-library-medicine-evaluation/, https://ideas.repec.org/a/plo/pone00/0353155.html, https://www.jmir.org/2026/1/e84915
