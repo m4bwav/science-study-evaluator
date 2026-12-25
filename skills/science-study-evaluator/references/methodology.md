@@ -216,6 +216,10 @@ refresh can change the checklist without touching the skill. Schedule in `evergr
   standard: TRIPOD+AI (Collins et al., BMJ 2024; replaces TRIPOD 2015). For a claim that a model
   detects a trait, ask what in the training records differs between classes apart from the trait
   (Bergstrom and West 2020 ch. 3). Code `in-sample-only`.
+- Weak baseline: "our method beats X" when the authors ran X themselves. Look up the score X's own
+  makers published on the same test; if the new method loses to that figure, the gain is over a
+  badly run X. A baseline at zero or at chance points to a broken run. Different settings can
+  explain a gap, so ask for them before calling it unfair. Code `weak-baseline`.
 - Adjustment set. "Adjusted for everything" can add bias: controlling a common effect of exposure
   and outcome (a collider) or a mediator opens or closes the wrong path (Pearl 2018 ch. 4). Ask
   whether the authors justify each covariate or publish a causal diagram (DAG, a green flag); do
@@ -420,6 +424,7 @@ Name each failure and give the corrected reading ("the bar looks 4x taller; the 
 ## Changelog
 Full history with reasons: [CHANGELOG.md](../CHANGELOG.md). The C- ids below were assigned before the
 skill was published; the public changelog summarises them under its first entry.
+- 2026-12-25: §3 weak baseline. Source: C-20261225-1.
 - 2026-11-21: §1 fraud screen, zombie number. §3 RCT integrity, stopped early, prediction models,
   adjustment set. §4 collider selection, observed range. §5 PPV, NNT. §7 p reversed, narrowed
   comparison, survivor null; Figures block. Source: C-20261121-1.

@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md), the references, the script and the compani
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261225-1 · 2026-12-25 · 0.6.1: weak baseline
+- because: R-20261225-1
+- files: references/methodology.md §3 and §Changelog; RESEARCH.md; both plugin.json files
+- A claim of beating another method is checked against the score that method's own makers published.
+
 ### C-20261218-1 · 2026-12-18 · Venue: indexing holds (Scientific Reports MEDLINE pause)
 - because: R-20261218-1
 - files: references/methodology.md §2 Venue; RESEARCH.md
