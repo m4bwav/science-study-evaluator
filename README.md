@@ -38,6 +38,8 @@ Claude Code, as a plugin:
 /plugin install science-study-evaluator@science-study-evaluator
 ```
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/science-study-evaluator`.
+
 Any agent that reads personal skills: clone this repository and link or copy `skills/science-study-evaluator` into the agent's skills folder (`~/.claude/skills/`, `~/.agents/skills/` or `~/.copilot/skills/`). Claude Desktop and claude.ai: zip the `skills/science-study-evaluator` folder and upload it under Settings, Capabilities, Skills. In a hosted app the script may not reach the internet; the skill then falls back to the agent's own web tools ([references/fetch-routes.md](skills/science-study-evaluator/references/fetch-routes.md)).
 
 ## Your appraisals
