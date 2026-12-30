@@ -59,6 +59,12 @@ Best sources (primary first): EQUATOR Network (reporting guidelines index), cons
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so.
 
+### R-20261230-1 · 2026-12-30 · A recent drop may be reports still on their way; a rate needs the exposed as its base (m 0.2)
+- Summary: monthly counts of New York City property deeds, read 30 days after each month ended, pointed the wrong way in 27 of 95 month-to-month changes; the same months compared at the same age, in 3 (measured for datawright's `late` command, its R-20261222-9). Schryvers, Bad Data (2020), ch. 4, shows with pedestrian deaths that a rate per resident and a rate per walk rank cities differently; book rule, not tested on our own appraisals.
+- Sources: https://github.com/m4bwav/datawright (RESEARCH.md); the book.
+- Magnitude: 0.2
+- Applied: C-20261230-1
+
 ### R-20261225-1 · 2026-12-25 · A gain over a baseline the authors ran themselves (m 0.3)
 - Summary: eight published model cards list 46 gains over a base model whose makers also published a score on the same test. All 46 beat the base as run by the authors; 6 beat the base as its makers scored it. One base listed at 0.00 scored 0.52 on 50 items when rerun in its default mode. Settings differ between the two sources, so a gap calls for a question, not a verdict.
 - Sources: https://huggingface.co/collections/inclusionAI/uni-merge and the Qwen3.5 model cards; own rerun of 50 GSM8K items.
