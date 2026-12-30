@@ -1,6 +1,6 @@
 # Study Appraisal Methodology (living document)
 
-Version: 2026-11-21.1 · Read by [SKILL.md](../SKILL.md) at Step 1 of every appraisal. Kept separate so a
+Version: 2026-12-30.1 · Read by [SKILL.md](../SKILL.md) at Step 1 of every appraisal. Kept separate so a
 refresh can change the checklist without touching the skill. Schedule in `evergreen.json`, findings in
 [RESEARCH.md](../RESEARCH.md), every change in [CHANGELOG.md](../CHANGELOG.md); retrieval routes in
 [fetch-routes.md](fetch-routes.md).
@@ -394,6 +394,11 @@ Name each failure and give the corrected reading ("the bar looks 4x taller; the 
   intervals on x (Cairo ch. 2, 6; Knaflic ch. 2).
 - `count-no-denominator`: counts across groups of very different size; ask for rates and the
   reference group (Cairo ch. 4).
+- `wrong-denominator`: a rate per something other than what is exposed to the risk. Deaths of walkers
+  per resident and per walk can rank the same cities in opposite order (Schryvers 2020 ch. 4).
+- `newest-open`: a rise or fall that rests on the last period or two of a count that is still being
+  reported (cases, deaths, papers, sales). Ask on which day it was counted and compare each period at
+  the same age; a change of definition or method inside the series is the other suspect.
 - `pct-vs-points`: a change between two percentages given as "X%" without saying points or
   relative (Cairo ch. 3).
 - `band-no-coverage`, `crisp-overlap`: an interval with no stated coverage, or estimates shown with
@@ -424,6 +429,7 @@ Name each failure and give the corrected reading ("the bar looks 4x taller; the 
 ## Changelog
 Full history with reasons: [CHANGELOG.md](../CHANGELOG.md). The C- ids below were assigned before the
 skill was published; the public changelog summarises them under its first entry.
+- 2026-12-30: §7 Figures, newest periods still open, wrong denominator. Source: C-20261230-1.
 - 2026-12-25: §3 weak baseline. Source: C-20261225-1.
 - 2026-11-21: §1 fraud screen, zombie number. §3 RCT integrity, stopped early, prediction models,
   adjustment set. §4 collider selection, observed range. §5 PPV, NNT. §7 p reversed, narrowed

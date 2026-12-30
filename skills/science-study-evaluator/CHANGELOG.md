@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md), the references, the script and the compani
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261230-1 · 2026-12-30 · 0.6.2: newest periods still open, wrong denominator
+- because: R-20261230-1
+- files: references/methodology.md §7 Figures and §Changelog (version 2026-12-30.1); RESEARCH.md
+- Two codes for charts and claims about counts: a recent drop that may only be late reporting, and a rate per the wrong thing.
+
 ### C-20261225-1 · 2026-12-25 · 0.6.1: weak baseline
 - because: R-20261225-1
 - files: references/methodology.md §3 and §Changelog; RESEARCH.md; both plugin.json files
