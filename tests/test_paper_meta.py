@@ -311,6 +311,26 @@ class Product(unittest.TestCase):
         f = ProductFetcher(eric(("Brain Leaps", "", 2010, "T"), ("MyBrain Leap", "", 2010, "T")), epmc())
         self.assertEqual(pm.product(f, ["Brain Leap"])["other"], 2)
 
+    def test_escaped_tags_apostrophes_and_accents(self):
+        f = ProductFetcher(eric(("Lion\u2019s Mane at school", "", 2010, "T"), ("Scores with p < .05 in M&eacute;ni&egrave;re patients, n > 9", "", 2011, "T")),
+                           epmc(("Extract of &lt;i&gt;Hericium&lt;/i&gt; (Lion's Mane)", "", "2012")))
+        got = [p["title"] for p in pm.product(f, ["Lion's Mane"])["papers"]]
+        self.assertEqual(got, ["Extract of Hericium (Lion's Mane)", "Lion\u2019s Mane at school"])
+        self.assertTrue(all("%27" in u and "%E2%80%99" in u for u in f.urls))
+        self.assertEqual(len(pm.product(f, ["Lion\u2019s Mane"])["papers"]), 2)
+        self.assertIn("p < .05 in", pm.product(f, ["Meniere"])["papers"][0]["title"])
+
+    def test_the_second_source_may_hold_the_name(self):
+        f = ProductFetcher(eric(("A trial", "the brain leap of pupils", 2010, "T")), epmc(("A trial.", "Brain Leap was tested.", "2010")))
+        r = pm.product(f, ["Brain Leap"])
+        self.assertEqual((len(r["papers"]), r["other"]), (1, 0))
+
+    def test_a_cut_list_is_no_proof_of_absence(self):
+        code, out = self.run_main(ProductFetcher(eric(("x", "a brain leap", 2010, "T"), total=900), epmc()), "Brain Leap")
+        self.assertEqual(code, 1)
+        self.assertIn("cannot show", out)
+        self.assertNotIn("None found", out)
+
     def test_preprints_and_the_way_in(self):
         answer = json.dumps({"hitCount": 1, "resultList": {"result": [{"id": "PPR1", "source": "PPR", "title": "Brain Leap", "pubYear": "2024"}]}})
         code, out = self.run_main(ProductFetcher(eric(), answer), "Brain Leap")

@@ -37,6 +37,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -497,7 +498,14 @@ DESIGNS = (("review", r"systematic review|meta-?analy|what works clearinghouse")
 
 def _plain(s: str | None) -> str:
     """Text without tags and trade marks; ERIC writes them as [R] and [TM]."""
-    return " ".join(re.sub(r"\[(?:R|TM)\]|\((?:R|TM)\)|[\u00ae\u2122]", "", html.unescape(strip_tags(s))).split())
+    s = re.sub(r"</?[A-Za-z][^<>]*>", " ", html.unescape(s or ""))  # Europe PMC writes some tags as &lt;i&gt;; "p < .05" stays
+    return " ".join(re.sub(r"\[(?:R|TM)\]|\((?:R|TM)\)|[\u00ae\u2122]", "", s).split())
+
+
+def _fold(s: str) -> str:
+    """Without accents and with one kind of apostrophe: journals print Lion's Mane and Meniere both ways."""
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+    return re.sub(r"[\u2018\u2019\u02bc`\u00b4]", "'", s)
 
 
 def product(f: Fetcher, names: list[str]) -> dict:
@@ -531,26 +539,27 @@ def product(f: Fetcher, names: list[str]) -> dict:
                                for x in d["resultList"]["result"]]
 
     for n in names:
-        q = urllib.parse.urlencode({"search": f'title:"{n}" OR description:"{n}"', "format": "json", "rows": 200,
+        n = re.sub(r"[\u2018\u02bc`\u00b4]", "'", n)
+        ways = sorted({n.replace("\u2019", "'"), n.replace("'", "\u2019")})  # both sources tell the two apostrophes apart
+        q = urllib.parse.urlencode({"search": " OR ".join(f'title:"{w}" OR description:"{w}"' for w in ways), "format": "json", "rows": 200,
                                     "fields": "id,title,description,publicationdateyear,peerreviewed"})
         ask("ERIC", f"{ERIC}?{q}", eric)
-        q = urllib.parse.urlencode({"query": f'TITLE_ABS:"{n}"', "format": "json", "resultType": "core", "pageSize": 200})
+        q = urllib.parse.urlencode({"query": " OR ".join(f'TITLE_ABS:"{w}"' for w in ways), "format": "json", "resultType": "core", "pageSize": 200})
         ask("Europe PMC", f"{EPMC}/search?{q}", epmc)
     # a word with a capital must start with one there too: "Dreambox" finds DreamBox and DREAMBOX, not a dreambox
     first = lambda w: re.escape(w[0]) + f"(?i:{re.escape(w[1:])})" if w[0].isupper() else f"(?i:{re.escape(w)})"
-    pats = [re.compile(r"(?<!\w)" + r"[\s-]+".join(first(w) for w in n.split()) + r"(?!\w)") for n in names]
-    named = lambda t: any(x.search(t) for x in pats)
-    papers, seen, other = [], {}, 0
+    pats = [re.compile(r"(?<!\w)" + r"[\s-]+".join(first(w) for w in _fold(n).split()) + r"(?!\w)") for n in names]
+    named = lambda t: any(x.search(_fold(t)) for x in pats)
+    papers, seen = [], {}
     for r in rows:
         key = re.sub(r"\W", "", r["title"].lower())
-        if key in seen:
-            if seen[key] and r["source"] not in seen[key]["source"]:
+        if seen.get(key):
+            if r["source"] not in seen[key]["source"]:
                 seen[key]["source"] += " + " + r["source"]
             continue
-        seen[key] = None
+        seen.setdefault(key, None)
         if not (named(r["title"]) or named(r["text"])):
-            other += 1
-            continue
+            continue  # the other source may hold the abstract that names it
         both = f"{r['title']} {r.pop('text')}"
         r["design"] = next((d for d, pat in DESIGNS if re.search(pat, both, re.I)), "")
         r["in_title"] = named(r["title"])
@@ -558,7 +567,7 @@ def product(f: Fetcher, names: list[str]) -> dict:
         papers.append(r)
     order = [d for d, _ in DESIGNS] + [""]
     papers.sort(key=lambda r: (order.index(r["design"]), not r["in_title"], r["year"] == "?", -int(r["year"]) if r["year"].isdigit() else 0))
-    return {"names": names, "papers": papers, "other": other, "failed": failed, "capped": capped}
+    return {"names": names, "papers": papers, "other": sum(v is None for v in seen.values()), "failed": failed, "capped": capped}
 
 
 def product_main(argv: list[str], fetcher: Fetcher | None = None) -> int:
@@ -589,6 +598,8 @@ def product_main(argv: list[str], fetcher: Fetcher | None = None) -> int:
             print(f"NOTE {line}")
         if res["failed"]:
             print("A source did not answer: this list cannot show that no test exists.")
+        elif not n and res["capped"]:
+            print("Not every hit was read: this list cannot show that no test exists. Give a longer or more exact name.")
         elif not n:
             print('None found: write "no direct test found", which is not "shown not to work". Try the older names with --also.')
         if n:
