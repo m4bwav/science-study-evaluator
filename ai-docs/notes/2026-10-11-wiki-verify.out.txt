@@ -1,9 +1,9 @@
-installed: v0.1.0 from https://github.com/m4bwav/science-study-evaluator.git
+installed: v0.7.0 from https://github.com/m4bwav/science-study-evaluator.git
 python: 3.14.4
 
 == case: version
 $ python3 paper_meta.py --version
-paper_meta.py 0.1.0
+paper_meta.py 0.7.0
 $ echo $?
 0
 
@@ -54,7 +54,9 @@ References deposited: 135
 == UNPAYWALL
 is_oa: True | oa_status: hybrid
   OA: publisher publishedVersion https://doi.org/10.1073/pnas.2528246123
-  OA: repository acceptedVersion https://www.medrxiv.org/content/medrxiv/early/2025/08/22/2025.08.19.25333837.full.pdf
+  OA: repository submittedVersion https://www.medrxiv.org/content/medrxiv/early/2025/08/22/2025.08.19.25333837.full.pdf
+  OA: repository publishedVersion https://pmc.ncbi.nlm.nih.gov/articles/PMC13462932/pdf/pnas.202528246.pdf
+  OA: repository acceptedVersion https://eprints.gla.ac.uk/391955/2/391955.pdf
 == PUBMED
 PMID: 42566467 | PMCID: PMC13462932 | Types: Journal Article, Research Support, Non-U.S. Gov't
 Abstract (PubMed):
@@ -161,6 +163,121 @@ $ python3 paper_meta.py PMC13462932 --similar 0 --json | python3 -c "import json
 10.1073/pnas.2528246123
 $ echo $?
 0
+
+== case: helpers
+$ python3 paper_meta.py nnt 0.020 0.016
+{
+  "arr": 0.004,
+  "rrr": 0.2,
+  "nnt": 250.0
+}
+$ echo $?
+0
+$ python3 paper_meta.py ppv 0.01 0.90 0.91
+{
+  "ppv": 0.09174311926605509,
+  "npv": 0.9988912296263444,
+  "per_1000_positive": 98,
+  "per_1000_true_positive": 9
+}
+$ echo $?
+0
+$ python3 paper_meta.py grim 3.47 28
+{
+  "consistent": false,
+  "nearest_sum": null,
+  "decimals": 2,
+  "note": "screening only: rounding rules, missing data or a misreported n can explain a miss"
+}
+$ echo $?
+0
+$ python3 paper_meta.py grim 3.46 28
+{
+  "consistent": true,
+  "nearest_sum": 97,
+  "decimals": 2,
+  "note": "screening only: rounding rules, missing data or a misreported n can explain a miss"
+}
+$ echo $?
+0
+$ python3 paper_meta.py nnt 2 1.6
+error: risks are proportions between 0 and 1 (3.3% is 0.033)
+$ echo $?
+2
+
+== case: helper usage
+$ python3 paper_meta.py product --help
+usage: paper_meta.py product [-h] [--also ALSO] [--max MAX] [--json]
+                             [--timeout TIMEOUT]
+                             name
+
+positional arguments:
+  name
+
+options:
+  -h, --help         show this help message and exit
+  --also ALSO        an older or longer name of the same product
+  --max MAX          papers to print (default 25)
+  --json
+  --timeout TIMEOUT
+$ echo $?
+0
+$ python3 paper_meta.py nnt --help
+usage: paper_meta.py nnt [-h] risk_control risk_treated
+
+positional arguments:
+  risk_control
+  risk_treated
+
+options:
+  -h, --help    show this help message and exit
+$ echo $?
+0
+$ python3 paper_meta.py ppv --help
+usage: paper_meta.py ppv [-h] prevalence sensitivity specificity
+
+positional arguments:
+  prevalence
+  sensitivity
+  specificity
+
+options:
+  -h, --help   show this help message and exit
+$ echo $?
+0
+$ python3 paper_meta.py grim --help
+usage: paper_meta.py grim [-h] [--items ITEMS] mean n
+
+positional arguments:
+  mean
+  n
+
+options:
+  -h, --help     show this help message and exit
+  --items ITEMS  items averaged per person (multi-item scale)
+$ echo $?
+0
+
+== case: product
+$ python3 paper_meta.py product "ST Math" --also "Spatial Temporal Math" --max 4
+12 paper(s) name ST Math or Spatial Temporal Math in the title or abstract
+  2021  random    Randomized Trial of Elementary School ST Math Software Intervention Reveals Significant Efficacy
+        ERIC: https://eric.ed.gov/?id=ED616922
+  2014  random    A Randomized Trial of an Elementary School Mathematics Software Intervention: Spatial-Temporal Math
+        ERIC: https://eric.ed.gov/?id=EJ1041346
+  2020  random    Impact on Mathematics Self-Beliefs from a Mastery-Based Mathematics Software
+        ERIC: https://eric.ed.gov/?id=EJ1240017
+  2010  random    Spatial Temporal Mathematics at Scale: An Innovative and Fully Developed Paradigm to Boost Math Achievement among All Learners [not peer reviewed]
+        ERIC: https://eric.ed.gov/?id=ED510612
+  ... 8 more (--max 12)
+Words in the abstract sort the list, they grade nothing. Open each one: does it test the product, only a step of its reasoning, or neither?
+$ echo $?
+0
+$ python3 paper_meta.py product "Zorblat Trainer"
+0 paper(s) name Zorblat Trainer in the title or abstract
+None found: write "no direct test found", which is not "shown not to work". Try the older names with --also.
+$ echo $?
+1
 
 == case: recipe: json fields
 Proceedings of the National Academy of Sciences
