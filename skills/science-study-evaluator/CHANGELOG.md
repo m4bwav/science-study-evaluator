@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md), the references, the script and the compani
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20270101-1 · 2027-01-01 · 0.7.0: a product with no paper of its own
+- because: R-20270101-1, R-20270101-2
+- files: scripts/paper_meta.py (`product`); SKILL.md Step 1; references/methodology.md §3 (Borrowed evidence, umbrella reviews) and §Changelog (version 2027-01-01.1); references/fetch-routes.md; RESEARCH.md; tests/test_paper_meta.py
+- `PM product "<name>"` lists the papers that name a program or device, from ERIC and Europe PMC, and says which source did not answer. The checklist now asks whether a cited paper tested the product or only a step of the seller's reasoning, and whether an umbrella review averaged unlike designs.
+
 ### C-20261230-1 · 2026-12-30 · 0.6.2: newest periods still open, wrong denominator
 - because: R-20261230-1
 - files: references/methodology.md §7 Figures and §Changelog (version 2026-12-30.1); RESEARCH.md

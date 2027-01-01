@@ -16,6 +16,7 @@ Hosted chat apps and sandboxes often block outbound requests, and some proxies r
 
 - Citation check: web-fetch `https://api.crossref.org/works/<DOI>`. The record carries authors, affiliations, received and accepted dates, the abstract when deposited, funders, and retraction and correction notices (Retraction Watch data has been in the Crossref API since January 2025).
 - Open copies: web-fetch `https://api.unpaywall.org/v2/<DOI>?email=<a contact address>`; the PMC ID is in `oa_locations`.
+- Papers on a product or program: web-fetch `https://api.ies.ed.gov/eric/?search=title:"<name>" OR description:"<name>"&format=json&rows=50` (education, free, no key); biomedical ones in PubMed or Europe PMC.
 - PubMed: the NCBI E-utilities API is disallowed by robots.txt for many fetch tools. The PubMed web page (`https://pubmed.ncbi.nlm.nih.gov/?term=<title words>`) in a browser gives the structured abstract, the COI statement and the similar-articles list in one read.
 
 ## Known blocks (checked 2026-09 to 2026-10)

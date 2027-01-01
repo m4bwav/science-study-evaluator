@@ -3,6 +3,8 @@
 
 Usage:
   python paper_meta.py <DOI | doi.org URL | article URL | PMID:123 | PMC123> [options]
+  python paper_meta.py product "<name>" [--also "<older name>"] [--max N] [--json]
+                   papers that name a product or program (ERIC and Europe PMC)
 
 Options:
   --refs           list the deposited reference list (Crossref)
@@ -29,20 +31,23 @@ nothing unless --fulltext is given. Exit codes: 0 ok, 1 nothing found, 2 bad inp
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-VERSION = "0.6.2"
+VERSION = "0.7.0"
 REPO = "https://github.com/m4bwav/science-study-evaluator"
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+ERIC = "https://api.ies.ed.gov/eric/"
 NCBI_DELAY = 0.35  # NCBI allows 3 requests a second without an API key
 
 DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"'<>]+")
@@ -484,6 +489,124 @@ def grim(mean: str, n: int, items: int = 1) -> dict:
     return {"consistent": bool(hits), "nearest_sum": hits[0] if hits else None, "decimals": decimals}
 
 
+# ---------------------------------------------------------------- papers that name a product
+
+# Words in the title or abstract, strongest design first. A hint what to open first, never a grade.
+DESIGNS = (("review", r"systematic review|meta-?analy|what works clearinghouse"), ("random", r"\brandom(?:i[sz]ed|i[sz]ation|ly (?:assign|allocat)\w*)\b|random assignment|\bRCT\b"),
+           ("compared", r"quasi-?experiment|(?:control|comparison) (?:group|condition|school|class|student|child)|matched"))
+
+
+def _plain(s: str | None) -> str:
+    """Text without tags and trade marks; ERIC writes them as [R] and [TM]."""
+    s = re.sub(r"</?[A-Za-z][^<>]*>", " ", html.unescape(s or ""))  # Europe PMC writes some tags as &lt;i&gt;; "p < .05" stays
+    return " ".join(re.sub(r"\[(?:R|TM)\]|\((?:R|TM)\)|[\u00ae\u2122]", "", s).split())
+
+
+def _fold(s: str) -> str:
+    """Without accents and with one kind of apostrophe: journals print Lion's Mane and Meniere both ways."""
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+    return re.sub(r"[\u2018\u2019\u02bc`\u00b4]", "'", s)
+
+
+def product(f: Fetcher, names: list[str]) -> dict:
+    """Papers whose title or abstract names the product. `failed` lists sources without an answer, `other` counts
+    papers that hold the words but not the name as it is written ("learning breakthrough")."""
+    names = [" ".join(re.sub(r'["\\]', " ", n).split()) for n in names]
+    if not names or any(len(re.sub(r"\W", "", n)) < 3 for n in names):
+        raise ValueError("give the product's name, three letters or more")
+    rows, failed, capped = [], [], []
+
+    def ask(source: str, url: str, read) -> None:
+        try:
+            total, found = read(f.json(url))
+        except (FetchError, ValueError, KeyError, TypeError, AttributeError) as e:
+            failed.append(f"{source}: {e}"[:200])
+            return
+        rows.extend(found)
+        if total > len(found):
+            capped.append(f"{source}: {len(found)} of {total} read")
+
+    def eric(d: dict):
+        r = d["response"]
+        return r["numFound"], [{"source": "ERIC", "title": _plain(x.get("title")), "year": str(x.get("publicationdateyear") or "?"),
+                                "text": _plain(x.get("description")), "peer": x.get("peerreviewed") == "T",
+                                "url": f"https://eric.ed.gov/?id={x['id']}"} for x in r["docs"]]
+
+    def epmc(d: dict):
+        return d["hitCount"], [{"source": "Europe PMC", "title": _plain(x.get("title")), "year": str(x.get("pubYear") or "?"),
+                                "text": _plain(x.get("abstractText")), "peer": x.get("source") != "PPR",
+                                "url": f"https://doi.org/{x['doi']}" if x.get("doi") else f"https://europepmc.org/article/{x['source']}/{x['id']}"}
+                               for x in d["resultList"]["result"]]
+
+    for n in names:
+        n = re.sub(r"[\u2018\u02bc`\u00b4]", "'", n)
+        ways = sorted({n.replace("\u2019", "'"), n.replace("'", "\u2019")})  # both sources tell the two apostrophes apart
+        q = urllib.parse.urlencode({"search": " OR ".join(f'title:"{w}" OR description:"{w}"' for w in ways), "format": "json", "rows": 200,
+                                    "fields": "id,title,description,publicationdateyear,peerreviewed"})
+        ask("ERIC", f"{ERIC}?{q}", eric)
+        q = urllib.parse.urlencode({"query": " OR ".join(f'TITLE_ABS:"{w}"' for w in ways), "format": "json", "resultType": "core", "pageSize": 200})
+        ask("Europe PMC", f"{EPMC}/search?{q}", epmc)
+    # a word with a capital must start with one there too: "Dreambox" finds DreamBox and DREAMBOX, not a dreambox
+    first = lambda w: re.escape(w[0]) + f"(?i:{re.escape(w[1:])})" if w[0].isupper() else f"(?i:{re.escape(w)})"
+    pats = [re.compile(r"(?<!\w)" + r"[\s-]+".join(first(w) for w in _fold(n).split()) + r"(?!\w)") for n in names]
+    named = lambda t: any(x.search(_fold(t)) for x in pats)
+    papers, seen = [], {}
+    for r in rows:
+        key = re.sub(r"\W", "", r["title"].lower())
+        if seen.get(key):
+            if r["source"] not in seen[key]["source"]:
+                seen[key]["source"] += " + " + r["source"]
+            continue
+        seen.setdefault(key, None)
+        if not (named(r["title"]) or named(r["text"])):
+            continue  # the other source may hold the abstract that names it
+        both = f"{r['title']} {r.pop('text')}"
+        r["design"] = next((d for d, pat in DESIGNS if re.search(pat, both, re.I)), "")
+        r["in_title"] = named(r["title"])
+        seen[key] = r
+        papers.append(r)
+    order = [d for d, _ in DESIGNS] + [""]
+    papers.sort(key=lambda r: (order.index(r["design"]), not r["in_title"], r["year"] == "?", -int(r["year"]) if r["year"].isdigit() else 0))
+    return {"names": names, "papers": papers, "other": sum(v is None for v in seen.values()), "failed": failed, "capped": capped}
+
+
+def product_main(argv: list[str], fetcher: Fetcher | None = None) -> int:
+    p = argparse.ArgumentParser(prog="paper_meta.py product")
+    p.add_argument("name")
+    p.add_argument("--also", action="append", default=[], help="an older or longer name of the same product")
+    p.add_argument("--max", type=int, default=25, help="papers to print (default 25)")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--timeout", type=float, default=30)
+    a = p.parse_args(argv)
+    try:
+        if a.max < 1:
+            raise ValueError("--max must be 1 or more")
+        res = product(fetcher or Fetcher(None, a.timeout), [a.name, *a.also])
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    n = len(res["papers"])
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+    else:
+        print(f"{n} paper(s) name {' or '.join(res['names'])} in the title or abstract" + (f"; {res['other']} more hold the words, not the name" if res["other"] else ""))
+        for r in res["papers"][:a.max]:
+            print(f"  {r['year']}  {r['design'] or '-':8}  {r['title'][:140]}{'' if r['peer'] else ' [not peer reviewed]'}\n        {r['source']}: {r['url']}")
+        if n > a.max:
+            print(f"  ... {n - a.max} more (--max {n})")
+        for line in res["capped"] + [f"no answer from {x}" for x in res["failed"]]:
+            print(f"NOTE {line}")
+        if res["failed"]:
+            print("A source did not answer: this list cannot show that no test exists.")
+        elif not n and res["capped"]:
+            print("Not every hit was read: this list cannot show that no test exists. Give a longer or more exact name.")
+        elif not n:
+            print('None found: write "no direct test found", which is not "shown not to work". Try the older names with --also.')
+        if n:
+            print("Words in the abstract sort the list, they grade nothing. Open each one: does it test the product, only a step of its reasoning, or neither?")
+    return 0 if n else 1
+
+
 def calc_main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(prog=f"paper_meta.py {argv[0]}")
     if argv[0] == "nnt":
@@ -515,6 +638,8 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] in CALCS:
         return calc_main(argv)
+    if argv and argv[0] == "product":
+        return product_main(argv[1:])
     p = argparse.ArgumentParser(prog="paper_meta.py", description=__doc__.split("\n\n")[0])
     p.add_argument("identifier", help="DOI, doi.org or article URL, PMID:123 or PMC123")
     p.add_argument("--refs", action="store_true")

@@ -1,6 +1,6 @@
 # Study Appraisal Methodology (living document)
 
-Version: 2026-12-30.1 · Read by [SKILL.md](../SKILL.md) at Step 1 of every appraisal. Kept separate so a
+Version: 2027-01-01.1 · Read by [SKILL.md](../SKILL.md) at Step 1 of every appraisal. Kept separate so a
 refresh can change the checklist without touching the skill. Schedule in `evergreen.json`, findings in
 [RESEARCH.md](../RESEARCH.md), every change in [CHANGELOG.md](../CHANGELOG.md); retrieval routes in
 [fetch-routes.md](fetch-routes.md).
@@ -88,6 +88,15 @@ refresh can change the checklist without touching the skill. Schedule in `evergr
   capture this" is answered by the measurable outcome they already promise (pain, sick days, a lab
   value). Personal testimony cannot settle a link that only population data can show (a vaccine and
   a rare outcome), whichever way it points.
+- Borrowed evidence. A seller of a program or device often cites sound papers, none of which tested it.
+  Strip the offer to "if I do X, there is a Y chance that Z happens"; a missing Y is "not stated", and a
+  missing X or Z ends the appraisal there. List the seller's reasoning steps and label every cited paper:
+  tests the product, tests a step, or neither. "This brain area differs in the condition" and "exercise
+  reaches this brain area" are steps; only the first label counts toward the verdict. Then look for the
+  tests the seller did not cite: `PM product "<name>"` (ERIC and Europe PMC; older names with `--also`).
+  None found is "no direct test found", grade *Weak*; it is not "shown not to work". A promise to help
+  every school subject, or every child with a condition of several causes, needs the cause it works on
+  named (Willingham, When Can You Trust the Experts?, ch. 5, 7).
 - Surrogate and lab-to-life leaps. When the measured outcome is a marker (a blood level, an antioxidant
   score, a scan feature) and the claim is about disease or death, name the marker, name the claimed
   outcome, and grade the claim one step down unless trials link the two. In vitro, animal or
@@ -147,7 +156,10 @@ refresh can change the checklist without touching the skill. Schedule in `evergr
   (the BMJ 2025 paracetamol umbrella rated 7 of 9 reviews critically low); (c) whether the
   quality-restricted estimates are reported with CIs. "Attenuated and, in several models,
   approached the null" with no numbers in the abstract is a conclusion without its evidence;
-  "several" also means not all.
+  "several" also means not all; (d) whether the pooled effects were measured the same way. An average
+  over controlled trials, before-and-after gains and correlations ranks designs, not remedies, and a
+  "robustness" score that counts studies and pupils says nothing about design (Hattie grants both for
+  his own ranking: Visible Learning: The Sequel, ch. 2).
 - Confounding-design check for observational exposure-outcome claims. When a common exposure (a
   drug, a food, screen time) is linked to a heritable outcome, familial confounding is the default
   suspect. Look for (a) sibling comparisons, which cancel shared genes and household, and (b)
@@ -429,6 +441,7 @@ Name each failure and give the corrected reading ("the bar looks 4x taller; the 
 ## Changelog
 Full history with reasons: [CHANGELOG.md](../CHANGELOG.md). The C- ids below were assigned before the
 skill was published; the public changelog summarises them under its first entry.
+- 2027-01-01: §3 borrowed evidence (a product with no paper of its own), umbrella point (d). Source: C-20270101-1.
 - 2026-12-30: §7 Figures, newest periods still open, wrong denominator. Source: C-20261230-1.
 - 2026-12-25: §3 weak baseline. Source: C-20261225-1.
 - 2026-11-21: §1 fraud screen, zombie number. §3 RCT integrity, stopped early, prediction models,
