@@ -59,6 +59,18 @@ Best sources (primary first): EQUATOR Network (reporting guidelines index), cons
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so.
 
+### R-20270101-1 · 2027-01-01 · Papers cited for a product often test only a step of its reasoning; ERIC holds tests that the biomedical route misses (m 0.3)
+- Summary: Willingham (2012) describes programs that cite sound papers for each step and none for the program itself (ch. 7), and asks for the claim as "if I do X, a Y chance of Z" first (ch. 5). Measured on seven product names not used while building: papers with a design word in title or abstract (random assignment, comparison group, review) that only ERIC returned were 111, against 13 that only Europe PMC returned. Not tested: whether a review written with the new paragraph comes out better. Not carried over: his "at least twenty per group" and "a practically important difference is always significant too".
+- Sources: Daniel T. Willingham, When Can You Trust the Experts? (2012); https://eric.ed.gov/?api ; https://europepmc.org/RestfulWebService
+- Magnitude: 0.3
+- Applied: C-20270101-1
+
+### R-20270101-2 · 2027-01-01 · An average over unlike designs ranks designs (m 0.2)
+- Summary: Hattie grants that his ranking of influences mixes trials, before-and-after gains and correlational studies, that effects run larger for narrow outcomes, and that his robustness index counts size only; he asks readers not to use the ranking as a to-do list. Book reading, no measurement of ours.
+- Sources: John Hattie, Visible Learning: The Sequel (2023), ch. 2
+- Magnitude: 0.2
+- Applied: C-20270101-1
+
 ### R-20261230-1 · 2026-12-30 · A recent drop may be reports still on their way; a rate needs the exposed as its base (m 0.2)
 - Summary: monthly counts of New York City property deeds, read 30 days after each month ended, pointed the wrong way in 27 of 95 month-to-month changes; the same months compared at the same age, in 3 (measured for datawright's `late` command, its R-20261222-9). Schryvers, Bad Data (2020), ch. 4, shows with pedestrian deaths that a rate per resident and a rate per walk rank cities differently; book rule, not tested on our own appraisals.
 - Sources: https://github.com/m4bwav/datawright (RESEARCH.md); the book.
