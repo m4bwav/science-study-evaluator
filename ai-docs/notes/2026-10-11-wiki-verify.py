@@ -4,9 +4,11 @@ Clones the released tag into a scratch folder and runs every example the wiki pa
 terminal transcript per case ($ command, merged output, $ echo $?, exit code). Run it on Linux (the pages
 show Linux paths) with the tag to verify:
 
-    python3 ai-docs/notes/2026-10-11-wiki-verify.py v0.1.0 > ai-docs/notes/2026-10-11-wiki-verify.out.txt
+    python3 ai-docs/notes/2026-10-11-wiki-verify.py v0.7.0 > ai-docs/notes/2026-10-11-wiki-verify.out.txt
 
-The script calls the real public APIs (Crossref, Unpaywall, NCBI E-utilities, Europe PMC), about 30
+A second argument names an already unpacked copy of that release, which is then used instead of a clone.
+
+The script calls the real public APIs (Crossref, Unpaywall, NCBI E-utilities, Europe PMC, ERIC), about 35
 requests per run; records change over time, so a rerun can differ where a database changed.
 """
 import os
@@ -15,12 +17,15 @@ import subprocess
 import sys
 import tempfile
 
-TAG = sys.argv[1] if len(sys.argv) > 1 else "v0.1.0"
+TAG = sys.argv[1] if len(sys.argv) > 1 else "v0.7.0"
 REPO = "https://github.com/m4bwav/science-study-evaluator.git"
 
 root = tempfile.mkdtemp(prefix="sse-wiki-")
 clone = os.path.join(root, "science-study-evaluator")
-subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", TAG, REPO, clone], check=True)
+if len(sys.argv) > 2:
+    shutil.copytree(sys.argv[2], clone)
+else:
+    subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", TAG, REPO, clone], check=True)
 scripts = os.path.join(clone, "skills", "science-study-evaluator", "scripts")
 
 
@@ -79,6 +84,17 @@ term("identifier forms",
      "python3 paper_meta.py https://onlinelibrary.wiley.com/doi/full/10.1111/jssr.70101 --similar 0 --json | python3 -c \"import json,sys; print(json.load(sys.stdin)['doi'])\"",
      "python3 paper_meta.py PMID:42566467 --similar 0 --json | python3 -c \"import json,sys; print(json.load(sys.stdin)['doi'])\"",
      "python3 paper_meta.py PMC13462932 --similar 0 --json | python3 -c \"import json,sys; print(json.load(sys.stdin)['doi'])\"")
+
+term("helpers",
+     "python3 paper_meta.py nnt 0.020 0.016",
+     "python3 paper_meta.py ppv 0.01 0.90 0.91",
+     "python3 paper_meta.py grim 3.47 28",
+     "python3 paper_meta.py grim 3.46 28",
+     "python3 paper_meta.py nnt 2 1.6")
+term("helper usage", *[f"python3 paper_meta.py {c} --help" for c in ("product", "nnt", "ppv", "grim")])
+term("product",
+     'python3 paper_meta.py product "ST Math" --also "Spatial Temporal Math" --max 4',
+     'python3 paper_meta.py product "Zorblat Trainer"')
 
 snippet("recipe: json fields", "python", """\
 import json
